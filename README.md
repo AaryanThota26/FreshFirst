@@ -2,6 +2,8 @@
 
 FreshFirst is a small, browser-based kitchen inventory dashboard. It helps households prioritize food by its recorded expiry date.
 
+**Live app:** https://aaryanthota26.github.io/FreshFirst/
+
 ## Features
 
 - Add, edit and remove food items with quantity, category and expiry date.

@@ -12,10 +12,10 @@ The thread metadata returned model **gpt-6-luna** and reasoning effort **low**. 
 | Understand | Inspected the existing FreshFirst repository. It contained the separate bounty report and preview only. Chose a household food-expiry tracker as the new project. |
 | Plan | Selected dependency-free HTML, CSS and JavaScript with browser-local storage. Defined add, edit, remove, undo, search, status filtering and expiry ordering. |
 | Build | Implemented the dashboard, food editor and local storage in index.html, styles.css and src/. Kept date validation and filtering in src/core.js. |
-| Test | Ran npm test with Node's built-in test runner. Four tests passed covering calendar boundaries, statuses, validation and filtering. Node syntax checks passed for both JavaScript modules. Local browser connection timed out, so local visual verification was unavailable. |
+| Test | Ran npm test with Node's built-in test runner. Four tests passed covering calendar boundaries, statuses, validation and filtering. Node syntax checks passed for both JavaScript modules. Local browser access timed out. On the deployed site, verified sample loading, editing, undo, search and persistence after reload. Removed the test samples afterward. |
 | Review | Reviewed the code for input validation, safe text rendering and storage failures. Date differences use UTC day arithmetic with local calendar dates. Browser storage is device-specific. |
 | Document | Added README.md with setup, features, limitations and deployment instructions. Added AGENTS.md with contributor guidance. |
-| Ship | Prepared a GitHub Pages workflow that deploys only the application assets after tests pass. Deployment status is tracked in GitHub Actions. |
+| Ship | Pushed the application to the public FreshFirst repository. Enabled GitHub Actions as the Pages source and reran the failed deployment. Both test and deploy jobs completed successfully. Live URL: https://aaryanthota26.github.io/FreshFirst/ |
 | Automate | Added a workflow for pushes to main, pull requests and manual runs. Pull requests run tests without deploying. |
 
 ## Codex capabilities used
