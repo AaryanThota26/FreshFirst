@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d32">
+  <title>FreshFirst · Kitchen inventory</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">✳</span> FreshFirst</div>
+    <span class="top-note">Kitchen inventory</span>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">YOUR KITCHEN DASHBOARD</p>
+        <h1 id="hero-title">Use it while it’s fresh.</h1>
+        <p class="hero-copy">Keep track of what’s in your kitchen and see what needs your attention first.</p>
+        <button id="add" class="primary">＋ Add food</button>
+      </div>
+      <svg class="hero-art" viewBox="0 0 210 170" aria-hidden="true">
+        <circle cx="111" cy="84" r="68" fill="#d6e6ac"/>
+        <path d="M49 91 Q110 113 171 91 Q158 142 110 145 Q64 143 49 91" fill="#32664d"/>
+        <path d="M49 91 Q107 74 171 91 Q112 112 49 91" fill="#86ae69"/>
+        <path d="M89 90 Q54 62 72 40 Q100 40 106 86" fill="#4d8758"/>
+        <path d="M104 88 Q100 42 128 28 Q147 57 116 90" fill="#286344"/>
+        <circle cx="139" cy="83" r="15" fill="#df8752"/>
+        <path d="M135 69 l6 -6 5 8" fill="#32664d"/>
+        <path d="M73 94 Q110 103 155 94" fill="none" stroke="#f6f3e8" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </section>
+    <section class="summary" aria-label="Inventory summary">
+      <article><span>All items</span><strong id="count-all">0</strong></article>
+      <article><span>Use soon</span><strong id="count-soon" class="soon-text">0</strong></article>
+      <article><span>Past date</span><strong id="count-expired" class="expired-text">0</strong></article>
+    </section>
+    <section class="inventory" aria-labelledby="inventory-title">
+      <div class="section-heading"><div><p class="eyebrow">YOUR INVENTORY</p><h2 id="inventory-title">Food items</h2></div>
+        <button id="sample" class="secondary">Load sample items</button></div>
+      <div class="controls">
+        <label>Search <input id="search" type="search" placeholder="Name or category"></label>
+        <label>Show <select id="filter"><option value="all">All items</option><option value="soon">Use soon</option><option value="expired">Past date</option><option value="fresh">Fresh</option></select></label>
+      </div>
+      <div id="items" class="items"></div>
+      <p id="empty" class="empty">Your inventory is empty. Add food or load sample items to get started.</p>
+    </section>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <button id="undo" class="secondary" hidden>Undo last change</button>
+    <p class="footnote">Stored in this browser on this device. Dates are reminders, not food safety advice.</p>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="item-form">
+      <div class="dialog-heading"><h2 id="editor-title">Add food</h2><button type="button" id="close" class="secondary" aria-label="Close">×</button></div>
+      <label>Food name <input name="name" maxlength="80" required placeholder="e.g. Spinach"></label>
+      <label>Category <select name="category" required></select></label>
+      <label>Quantity <input name="quantity" type="number" min="1" max="999" value="1" required></label>
+      <label>Expiry date <input name="expiry" type="date" required></label>
+      <p id="form-error" role="alert"></p>
+      <button class="primary" type="submit">Save item</button>
+    </form>
+  </dialog>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
