@@ -5,17 +5,19 @@ HMS Medico → Appointments → Visit column
 https://hms-medico-77w5.vercel.app/#appointments
 
 ## Reproduction
-1. Open HMS Medico and use the Student Workspace when signed in.
+1. Open HMS Medico in Codex and wait for the Student Workspace to load.
 2. Select **Appointments** in the left navigation.
-3. Leave Date, Patient, Doctor and Status at their defaults. Wait for the table to finish loading.
-4. On the first page, inspect the Visit column for several consecutive rows.
-5. Return to **Overview** and inspect the Upcoming appointments table.
+3. Leave Date, Patient, Doctor and Status at their defaults. Wait for the appointment table.
+4. Inspect the Visit column on the first page.
+5. Select **Overview**, then return to **Appointments** and inspect the same column again.
 
 ## Expected
-Each visit should show its actual calendar date and time range. If the date is missing or invalid, the interface should display an explicit unavailable value so staff can distinguish incomplete records from real appointments.
+Each visit should show its actual calendar date and time range. If a date is missing or invalid, the interface should clearly indicate that it is unavailable so staff can distinguish incomplete records from scheduled visits.
 
 ## Actual
-The appointment table displayed **Jan 1, 1** on multiple consecutive rows, with different time ranges. The Overview table also displayed **Jan 1, 1** for several upcoming appointments. This makes it difficult to determine which day the visits belong to when reviewing the schedule.
+The first page displayed “Jan 1, 1” on all ten rows after returning to Appointments. The initial visit also showed the same date across multiple rows. Several rows had different time ranges. The Overview page showed the same date in its Upcoming appointments table.
 
-## Scope and verification
-The behavior was visible during ordinary navigation in the Student Workspace. After a full browser reload, the workspace showed the sign-in screen, so I could not establish whether the same list persisted across a fresh session. I did not modify any records. The cause is unknown from the interface alone.
+This makes the schedule difficult to interpret because the displayed year does not identify a plausible current visit date.
+
+## Verification limits
+The issue repeated during ordinary navigation in the available Student Workspace session. A previous full reload returned to the sign-in screen, so persistence across a fresh authenticated session remains unverified. No records were changed. The underlying cause is unknown.
